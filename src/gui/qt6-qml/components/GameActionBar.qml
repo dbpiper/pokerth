@@ -656,15 +656,16 @@ Item {
                         // activeFocus (e.g. from the last turn), the
                         // Connections binding below deliberately did not update it.
                         function focusAndSelectAll() {
-                            // Widget parity: if the user is currently typing in another
-                            // text field (the chat input), do NOT tear the focus away – in the
-                            // widgets client both call sites hang off
-                            // `!lineEdit_ChatInput->hasFocus()` or `text() == ""`.
-                            // Instead of passing both ChatBox instances in here,
-                            // we generically check the item that currently has the focus: only
-                            // text inputs have selectAll().
+                            // Widget parity (meInAction()): if the user is currently typing in
+                            // another text field, do NOT tear the focus away. Instead of passing
+                            // both ChatBox instances in here, we generically check the item that
+                            // currently has the focus: only text inputs have selectAll().
+                            // The exception is an EMPTY chat line (ChatBox: chatDraft): after a
+                            // sent message the cursor is still in it, and the bet would be
+                            // typed into the chat.
                             var af = Window.activeFocusItem
-                            if (af && af !== raiseAmountInput && af.selectAll !== undefined)
+                            if (af && af !== raiseAmountInput && af.selectAll !== undefined
+                                    && !(visible && af.chatDraft === false))
                                 return
                             text = actionBar.raiseAmount.toString()
                             forceActiveFocus()

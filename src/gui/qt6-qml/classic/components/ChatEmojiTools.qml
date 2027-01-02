@@ -42,6 +42,7 @@ Item {
     // room the actions take at the right end of the input (its rightPadding)
     readonly property real actionsWidth: (reactions ? 2 : 1) * width + 3 * renderScale
     readonly property alias emote: chat.emote
+    readonly property alias hasDraft: chat.hasDraft
     function handleKey(event) { chat.handleKey(event) }
     function take() { return chat.take() }
 

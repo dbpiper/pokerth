@@ -355,15 +355,14 @@ ApplicationWindow {
     // provideMyActions() / meInAction(): the bet field takes the focus in
     // local games; in network games only with EnableBetInputFocusSwitch and
     // never from someone typing in the chat - otherwise Enter for the chat
-    // line would bet ("gl" + Enter raised).
+    // line would bet ("gl" + Enter raised). On the own turn an empty chat line
+    // gives the focus away: after a sent message the cursor is still in it,
+    // and the bet would be typed into the chat.
     function focusBetField(meInAction) {
         if (table.netMode) {
             if (!table.cfg("EnableBetInputFocusSwitch"))
                 return
-            // (meInAction() of the widgets client only checks for an empty
-            // chat line: someone who just clicked into it would then type
-            // into the bet field, and Enter would bet)
-            if (chatInput.activeFocus || (meInAction && !table.guest && chatInput.text !== ""))
+            if (chatInput.activeFocus && (!meInAction || tableChatTools.hasDraft))
                 return
         }
         betSpin.forceActiveFocus()

@@ -30,6 +30,13 @@ QtObject {
 
     property EmoteCompleter emote: EmoteCompleter { input: chat.input }
 
+    // A line is being written. On the own turn the bet field takes the focus
+    // (EnableBetInputFocusSwitch) unless the chat line has it AND holds a draft:
+    // after a sent message the cursor stays in the empty line, and the amount
+    // typed next would go to the chat; with a draft, Enter for the chat line
+    // would bet. displayText: with the uncommitted preedit text.
+    readonly property bool hasDraft: !!input && input.enabled && input.displayText !== ""
+
     property var _nickState: ({ counter: 0, base: "", matches: [] })
     // The server checks VALIDATE_STRING_SIZE(chattext, 1, MAX_CHAT_TEXT_SIZE=128)
     // and cuts the connection if it is too long. Like the widgets client

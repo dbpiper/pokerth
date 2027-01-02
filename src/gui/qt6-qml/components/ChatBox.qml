@@ -178,6 +178,8 @@ Item {
 
             TextField {
                 id: inputField
+                // for GameActionBar.focusAndSelectAll()
+                readonly property bool chatDraft: chatInput.hasDraft
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
                 Layout.preferredHeight: root.inputHeight
